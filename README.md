@@ -50,9 +50,6 @@ Patient-derived vignettes, reader labels, and model outputs are not included, in
 
 [Citation to be added on publication.]
 
-## License
-
-[Choose a license, for example CC BY 4.0 for the prompts and documentation.]
 
 ## Inference
 
