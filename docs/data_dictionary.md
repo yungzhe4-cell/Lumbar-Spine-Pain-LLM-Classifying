@@ -4,17 +4,17 @@ The study data are patient-derived and are not distributed. To run `code/run_all
 
 ## `LUMBAR_LLM_BENCHMARK` — reader labels and model outputs (one workbook)
 
-**Sheet `YC Fran Readout`**: one row per case.
+**Sheet `R1 R2 Readout`**: one row per case.
 
 | Column | Content |
 |---|---|
 | `Accession` | Case identifier (any unique ID; matched to `ACCESSION_NUM` below) |
-| `YC: Pain Generator`, `YC: Addl Pain Generator` | Reader 1 first-listed and alternate pain generator |
-| `YC: Level`, `YC: Addl Level` | Reader 1 first-listed and alternate level (e.g., `L4-5`, `NS`) |
-| `YC: Side` | Reader 1 side (`Right`, `Left`, `Midline`, `Bilateral`, `Midline/Bilateral`) |
-| `YC: Nerve`, `YC: Addl Nerve` | Reader 1 nerve root and alternate (`L5`, `S1`, …, `NS`; blank = not sure) |
-| `YC: Disc or Bone` | Reader 1 disc/bone designation |
-| `Fran: …` | The same fields for Reader 2 (`Fran: Pain Generator`, `Fran: Addl Pain Generator`, `Fran: Level`, `Fran: Addl Level`, `Fran: Side`, `Fran: Nerve`, `Fran: Disc or bone`) |
+| `R1: Pain Generator`, `R1: Addl Pain Generator` | Reader 1 first-listed and alternate pain generator |
+| `R1: Level`, `R1: Addl Level` | Reader 1 first-listed and alternate level (e.g., `L4-5`, `NS`) |
+| `R1: Side` | Reader 1 side (`Right`, `Left`, `Midline`, `Bilateral`, `Midline/Bilateral`) |
+| `R1: Nerve`, `R1: Addl Nerve` | Reader 1 nerve root and alternate (`L5`, `S1`, …, `NS`; blank = not sure) |
+| `R1: Disc or Bone` | Reader 1 disc/bone designation |
+| `R2: …` | The same fields for Reader 2 (`R2: Pain Generator`, `R2: Addl Pain Generator`, `R2: Level`, `R2: Addl Level`, `R2: Side`, `R2: Nerve`, `R2: Disc or bone`) |
 
 **Sheets `Composite Zeroshot Benchmark`, `Combined CoT Benchmark`, `Combined Heuristic Benchmark`**: one row per case and model, as written by `inference/cortex_inference.sql` (one sheet per prompt).
 
