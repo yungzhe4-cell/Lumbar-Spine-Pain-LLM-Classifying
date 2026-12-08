@@ -71,13 +71,13 @@ for m in J.MODELS:
         g = G[(m, st)]
         for f in J.F:
             x = g[J.SRC[f]].map(J.FN[f]).values
-            k1, r1 = boot_kappa(x, first['YC'][f].values)
-            k2, r2 = boot_kappa(x, first['FR'][f].values)
+            k1, r1 = boot_kappa(x, first['R1'][f].values)
+            k2, r2 = boot_kappa(x, first['R2'][f].values)
             K[(m, st, f)] = (k1 + k2) / 2
             KR[(m, st, f)] = (r1 + r2) / 2
 IR, IRR = {}, {}
 for f in J.F:
-    IR[f], IRR[f] = boot_kappa(first['YC'][f].values, first['FR'][f].values)
+    IR[f], IRR[f] = boot_kappa(first['R1'][f].values, first['R2'][f].values)
 
 # ---------------- Table S5
 rows = []
@@ -153,9 +153,9 @@ rng2 = np.random.default_rng(42)
 IDX2 = rng2.integers(0, n, size=(2000, n))
 rows8 = []
 for f in J.F:
-    a, b = first['YC'][f].values, first['FR'][f].values
+    a, b = first['R1'][f].values, first['R2'][f].values
     ir = ac1(a, b); rep = [ac1(a[i], b[i]) for i in IDX2]
-    cond = {(m, st): np.mean([ac1(G[(m, st)][J.SRC[f]].map(J.FN[f]).values, first[r][f].values) for r in ('YC', 'FR')])
+    cond = {(m, st): np.mean([ac1(G[(m, st)][J.SRC[f]].map(J.FN[f]).values, first[r][f].values) for r in ('R1', 'R2')])
             for m in J.MODELS for st in J.STRATS}
     kk = [K[(m, st, f)] for (m, st) in cond]
     rows8.append(dict(field=f, interreader_kappa=IR[f], interreader_ac1=ir, ac1_lo=np.percentile(rep, 2.5), ac1_hi=np.percentile(rep, 97.5),
@@ -169,7 +169,7 @@ for st in J.STRATS:
     for m in J.MODELS:
         for f in J.F:
             g = G[(m, st)]; xv = g[J.SRC[f]].map(J.FN[f]).values
-            k1, k2 = J.kappa(xv, first['YC'][f].values), J.kappa(xv, first['FR'][f].values)
+            k1, k2 = J.kappa(xv, first['R1'][f].values), J.kappa(xv, first['R2'][f].values)
             d = KR[(m, st, f)] - IRR[f]
             lo, hi = ci(d)
             rows10.append(dict(model=m, strategy=st, field=f, kappa=K[(m, st, f)], delta=K[(m, st, f)] - IR[f], lo=lo, hi=hi,
@@ -188,8 +188,8 @@ for st in J.STRATS:
             v = np.isin(xv, list(VALID[f]))
             nv = int(v.sum())
             if nv >= 10:
-                kv = np.mean([J.kappa(xv[v], first[r][f].values[v]) for r in ('YC', 'FR')])
-                ir = J.kappa(first['YC'][f].values[v], first['FR'][f].values[v])
+                kv = np.mean([J.kappa(xv[v], first[r][f].values[v]) for r in ('R1', 'R2')])
+                ir = J.kappa(first['R1'][f].values[v], first['R2'][f].values[v])
             else:
                 kv = ir = np.nan
             rows11.append(dict(model=m, strategy=st, field=f, n_valid=nv, kappa_all=K[(m, st, f)], kappa_valid=kv, interreader_same_cases=ir))
