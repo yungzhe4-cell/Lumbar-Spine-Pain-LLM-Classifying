@@ -24,7 +24,7 @@ def level_treating(x):
 
 REF = {'PG': T.PG.map(J.pg).values, 'LEVEL': T.LEVEL.map(level_treating).values, 'SIDE': T.SIDE.map(J.side).values}
 rows = [dict(row=lab, strategy='', **{f: J.kappa(first[r][f].values, REF[f]) for f in REF})
-        for lab, r in (('Reader 1', 'YC'), ('Reader 2', 'FR'))]
+        for lab, r in (('Reader 1', 'R1'), ('Reader 2', 'R2'))]
 for st in J.STRATS:
     for m in J.MODELS:
         g = G[(m, st)]
