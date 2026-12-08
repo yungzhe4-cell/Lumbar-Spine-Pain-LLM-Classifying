@@ -28,7 +28,7 @@ rows = []
 for f in J.F:
     readers = first['YC'][f].values == first['FR'][f].values
     models = np.mean([G[(m, st)][J.SRC[f]].map(J.FN[f]).values == first[r][f].values
-                      for m in J.MODELS for st in J.STRATS for r in ('YC', 'FR')], axis=0)
+                      for m in J.MODELS for st in J.STRATS for r in ('R1', 'R2')], axis=0)
     for var, labels in (('age', group), ('sex', sex)):
         levels = ['<50 y', '50–70 y', '>70 y'] if var == 'age' else ['Female', 'Male']
         p_r = chi2_contingency(pd.crosstab(labels, readers))[1]
