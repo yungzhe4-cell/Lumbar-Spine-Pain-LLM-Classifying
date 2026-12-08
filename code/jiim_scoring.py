@@ -188,16 +188,16 @@ def anymatch(SA, SB):
 
 
 def load():
-    R = pd.read_excel(BENCH, sheet_name='YC Fran Readout')
+    R = pd.read_excel(BENCH, sheet_name='R1 R2 Readout')
     M = pd.concat([pd.read_excel(BENCH, sheet_name='Composite Zeroshot Benchmark').assign(strategy='zero-shot'),
                    pd.read_excel(BENCH, sheet_name='Combined CoT Benchmark').assign(strategy='cot'),
                    pd.read_excel(BENCH, sheet_name='Combined Heuristic Benchmark').assign(strategy='heuristic')], ignore_index=True)
     acc = sorted(M.ACCESSION_NUM.unique())
     R = R[R.Accession.isin(acc)].drop_duplicates('Accession').set_index('Accession').loc[acc]
-    cols = {'YC': {'PG': ('YC: Pain Generator', ['YC: Addl Pain Generator']), 'SIDE': ('YC: Side', []),
-                   'LEVEL': ('YC: Level', ['YC: Addl Level']), 'NR': ('YC: Nerve', ['YC: Addl Nerve']), 'DB': ('YC: Disc or Bone', [])},
-            'FR': {'PG': ('Fran: Pain Generator', ['Fran: Addl Pain Generator']), 'SIDE': ('Fran: Side', []),
-                   'LEVEL': ('Fran: Level', ['Fran: Addl Level']), 'NR': ('Fran: Nerve', []), 'DB': ('Fran: Disc or bone', [])}}
+    cols = {'R1': {'PG': ('R1: Pain Generator', ['R1: Addl Pain Generator']), 'SIDE': ('R1: Side', []),
+                   'LEVEL': ('R1: Level', ['R1: Addl Level']), 'NR': ('R1: Nerve', ['R1: Addl Nerve']), 'DB': ('R1: Disc or Bone', [])},
+            'R2': {'PG': ('R2: Pain Generator', ['R2: Addl Pain Generator']), 'SIDE': ('R2: Side', []),
+                   'LEVEL': ('R2: Level', ['R2: Addl Level']), 'NR': ('R2: Nerve', []), 'DB': ('R2: Disc or bone', [])}}
     first, sets = {}, {}
     for r in cols:
         first[r], sets[r] = reader_frames(R, cols[r])
