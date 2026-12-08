@@ -38,18 +38,18 @@ for k in keys:
     for f in J.F:
         fl = g[J.SRC[f]].map(J.FN[f]).values
         ms = [J.model_set(f, x) for x in g[J.SRC[f]]]
-        k1, k2 = J.kappa(fl, first['YC'][f].values), J.kappa(fl, first['FR'][f].values)
+        k1, k2 = J.kappa(fl, first['R1'][f].values), J.kappa(fl, first['R2'][f].values)
         rows.append(dict(model=k[0], strategy=k[1], field=f, kappa=(k1 + k2) / 2, kappa_R1=k1, kappa_R2=k2,
-                         alpha=np.mean([J.kalpha(ms, list(sets[r][f])) for r in ('YC', 'FR')]),
-                         anymatch=np.mean([J.anymatch(ms, list(sets[r][f])) for r in ('YC', 'FR')])))
+                         alpha=np.mean([J.kalpha(ms, list(sets[r][f])) for r in ('R1', 'R2')]),
+                         anymatch=np.mean([J.anymatch(ms, list(sets[r][f])) for r in ('R1', 'R2')])))
 CM = pd.DataFrame(rows)
 
 IDX = rng.integers(0, 240, size=(B, 240))
 READ = {}
 CONST = {}
 for f in J.F:
-    a, b = first['YC'][f].values, first['FR'][f].values
-    SA, SB = list(sets['YC'][f]), list(sets['FR'][f])
+    a, b = first['R1'][f].values, first['R2'][f].values
+    SA, SB = list(sets['R1'][f]), list(sets['R2'][f])
     kb = [J.kappa(a[i], b[i]) for i in IDX]
     ab = [J.kalpha([SA[j] for j in i], [SB[j] for j in i]) for i in IDX]
     mb = [J.anymatch([SA[j] for j in i], [SB[j] for j in i]) for i in IDX]
@@ -57,7 +57,7 @@ for f in J.F:
                'alpha': (J.kalpha(SA, SB), *np.percentile(ab, [2.5, 97.5])),
                'anymatch': (J.anymatch(SA, SB), *np.percentile(mb, [2.5, 97.5]))}
     labs = set().union(*SA, *SB)                     # best single constant answer ("not sure" allowed)
-    CONST[f] = max(100 * np.mean([np.mean([L in S for S in sets[r][f]]) for r in ('YC', 'FR')]) for L in labs)
+    CONST[f] = max(100 * np.mean([np.mean([L in S for S in sets[r][f]]) for r in ('R1', 'R2')]) for L in labs)
 
 # Reader 3: one specialist's questionnaire-only reads ("or" = first-listed plus alternate)
 d = pd.read_excel(READER3_CR, 'Clinical Readouts ', header=None)
@@ -81,7 +81,7 @@ for f in J.F:
             S -= {'NS'}
         if c0 != 'NONRESP':
             fl.append(c0); S3.append(frozenset(S)); keep.append(acc.index(a))
-    for r, lab in (('YC', 'Reader 1 vs Reader 3'), ('FR', 'Reader 2 vs Reader 3')):
+    for r, lab in (('R1', 'Reader 1 vs Reader 3'), ('R2', 'Reader 2 vs Reader 3')):
         R3.append(dict(row=lab, field=f, n=len(fl), kappa=J.kappa(first[r][f].values[keep], fl),
                        alpha=J.kalpha(list(sets[r][f].iloc[keep]), S3), anymatch=J.anymatch(list(sets[r][f].iloc[keep]), S3)))
 R3 = pd.DataFrame(R3)
